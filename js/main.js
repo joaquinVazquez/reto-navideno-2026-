@@ -123,23 +123,8 @@ function actualizarEstadoVentanaOficial() {
   const statusEl = document.getElementById("estado-ventana-registro");
   if (!statusEl) return;
 
-  // Fin del 30 de noviembre de 2026 (hora local)
-  const cierreOficial = new Date(2026, 10, 30, 23, 59, 59);
-  const ahora = new Date();
-
-  if (ahora <= cierreOficial) {
-    const msRestantes = cierreOficial - ahora;
-    const diasRestantes = Math.max(
-      1,
-      Math.ceil(msRestantes / (1000 * 60 * 60 * 24))
-    );
-    statusEl.textContent = `Tarifa de Inscripción Oficial ($75 MXN) disponible hasta el 30 de noviembre (${diasRestantes} ${
-      diasRestantes === 1 ? "día" : "días"
-    } restantes).`;
-  } else {
-    statusEl.textContent =
-      "La ventana de Inscripción Oficial de $75 MXN ha concluido; consulta disponibilidad o súmate en Participación Libre por WhatsApp.";
-  }
+  statusEl.textContent =
+    "Inscripciones abiertas: elige Inscripción Oficial ($75 MXN con folio y medalla) o Participación Libre ($0 MXN) y da el primer paso hoy.";
 }
 
 function configurarSelectoresModalidad() {

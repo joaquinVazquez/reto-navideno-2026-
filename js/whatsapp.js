@@ -1,8 +1,8 @@
 const WHATSAPP_NUMERO_ORGANIZACION = "5219921393565"; // Reemplaza con tu número real
 
 const ETIQUETAS_MODALIDAD = {
-  inscripcion_oficial_75: "Inscripción Oficial ($75 MXN hasta el 30 de noviembre)",
-  participacion_libre: "Participación Libre ($0 MXN)",
+  inscripcion_oficial_75: "Inscripción Oficial ($75 MXN · Folio y medalla)",
+  participacion_libre: "Participación Libre ($0 MXN · Gratuita)",
 };
 
 export function construirUrlWhatsApp({
