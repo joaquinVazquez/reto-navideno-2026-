@@ -29,14 +29,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Cintillo superior navideño -->
-  <div class="top-banner" role="region" aria-label="Aviso de inscripción">
-    <p>
-      🎄 <strong>Inscripciones abiertas · Inscripción Oficial $75 MXN o Participación Libre gratuita</strong> ·
-      Domingo 20 de diciembre de 2026 · 7:00 AM · Teopisca, Chiapas
-    </p>
-  </div>
-
+  
   <!-- Navegación y logos institucionales -->
   <header class="site-header">
     <div class="container header-inner">
@@ -65,11 +58,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content reveal-on-scroll is-visible">
-          <span class="badge-season shimmer-gold">2ª Edición · Inscripciones abiertas</span>
+          <!-- Impacto principal: Inscripciones Abiertas con estilo festivo-deportivo -->
+          <div class="open-registration-hero shimmer-gold">
+            <span class="open-reg-pill">● Inscripciones Abiertas</span>
+            <p class="open-reg-headline">
+              ¡Ya puedes apartar tu lugar! Oficial $75 MXN o Libre $0 MXN
+            </p>
+          </div>
+
+          <span class="badge-season">2ª Edición · Cierra el año en movimiento</span>
           <h1 class="hero-title">
             RETO NAVIDEÑO <span>UNISA PANTHER 2026</span>
           </h1>
           <p class="hero-slogan">La última carrera del año.</p>
+
           <p class="hero-lead">
             Este 20 de diciembre cerramos el año demostrando de qué estamos hechos.
             Súmate al <strong>recorrido recreativo de 4.3 km</strong> desde UNISA hasta la
@@ -133,7 +135,6 @@
             <li><strong>Dinámica:</strong> Recreativa, sin cronómetro, a tu propio ritmo</li>
           </ul>
           <p class="hero-tip">
-            🎅 ¡Lleva tu gorrito, diadema o accesorio navideño y haz de la ruta una celebración!
           </p>
         </div>
       </div>
@@ -324,6 +325,33 @@
       </div>
     </section>
   </main>
+
+<!-- Listón navideño persistente con alto impacto visual -->
+  <aside
+    id="floating-festive-pill"
+    class="floating-festive-pill"
+    aria-label="Recordatorio de espíritu navideño"
+  >
+    <div class="festive-shine" aria-hidden="true"></div>
+    <div class="floating-festive-header">
+      <span class="floating-festive-badge">🎄 Espíritu Navideño</span>
+    </div>
+    <div class="floating-festive-body">
+      <span class="floating-santa-icon" aria-hidden="true">🎅</span>
+      <p class="floating-festive-text">
+        ¡Lleva tu <strong>gorrito, diadema o accesorio navideño</strong> y haz de la ruta una celebración!
+      </p>
+    </div>
+    <button
+      type="button"
+      id="btn-cerrar-festivo"
+      class="floating-festive-close"
+      aria-label="Ocultar recordatorio navideño"
+      title="Ocultar"
+    >
+      ×
+    </button>
+  </aside>
 
   <footer class="site-footer">
     <div class="container footer-inner">
