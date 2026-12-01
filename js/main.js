@@ -213,6 +213,37 @@ function configurarFormulario() {
   });
 }
 
+function configurarRecordatorioNavideno() {
+  const pill = document.getElementById("floating-festive-pill");
+  const btnCerrar = document.getElementById("btn-cerrar-festivo");
+  const seccionRegistro = document.getElementById("registro");
+
+  if (!pill) return;
+
+  let cerradoManualmente = false;
+
+  if (btnCerrar) {
+    btnCerrar.addEventListener("click", () => {
+      cerradoManualmente = true;
+      pill.hidden = true;
+    });
+  }
+
+  if (!seccionRegistro || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (cerradoManualmente) return;
+        pill.classList.toggle("is-hidden-by-scroll", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  observer.observe(seccionRegistro);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   iniciarAnimacionesScroll();
   iniciarNieveNavidena();
@@ -220,4 +251,5 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarEstadoVentanaOficial();
   configurarSelectoresModalidad();
   configurarFormulario();
+  configurarRecordatorioNavideno();
 });
