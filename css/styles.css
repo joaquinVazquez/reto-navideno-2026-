@@ -848,3 +848,183 @@ a {
     display: none;
   }
 }
+
+/* Vitrina protagonista de la ruta oficial */
+.route-spotlight-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
+  border: 2px solid var(--color-azul-unisa);
+  border-top: 6px solid var(--color-rojo-dif);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 20px 42px rgba(11, 42, 102, 0.14);
+}
+
+.route-spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.route-spotlight-header h3 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  color: var(--color-azul-unisa);
+}
+
+.btn-map-zoom {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+.route-spotlight-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.route-map-figure {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid rgba(11, 42, 102, 0.2);
+  background-color: #162231;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  cursor: zoom-in;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.route-map-figure:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(11, 42, 102, 0.24);
+}
+
+.route-map-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.route-map-caption {
+  padding: 0.55rem 0.85rem;
+  background-color: var(--color-azul-unisa);
+  color: var(--color-blanco-nieve);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.route-spotlight-info h4 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-grafito);
+}
+
+.route-waypoints {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.route-waypoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.route-waypoints strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  color: var(--color-azul-unisa);
+}
+
+.route-waypoints span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.wp-dot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 0.32rem;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(11, 42, 102, 0.25);
+}
+
+.wp-start {
+  background-color: #16a34a;
+}
+
+.wp-mid {
+  background-color: #0284c7;
+}
+
+.wp-end {
+  background-color: var(--color-rojo-dif);
+}
+
+/* Lightbox para ampliar el mapa */
+.map-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(8, 16, 32, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.map-lightbox[hidden] {
+  display: none;
+}
+
+.map-lightbox-img {
+  max-width: min(94vw, 820px);
+  max-height: 88vh;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-dorado);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.map-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(237, 1, 79, 0.9);
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .route-spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .route-spotlight-card {
+    padding: 1.25rem;
+  }
+}
