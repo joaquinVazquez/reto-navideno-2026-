@@ -124,7 +124,7 @@ function actualizarEstadoVentanaOficial() {
   if (!statusEl) return;
 
   statusEl.textContent =
-    "Inscripciones abiertas: elige Inscripción Oficial ($75 MXN con folio y medalla) o Participación Libre ($0 MXN) y da el primer paso hoy.";
+    "¡Todo listo para correr! Te esperamos este domingo 20 de diciembre a las 7:00 AM en UNISA.";
 }
 
 function configurarSelectoresModalidad() {
