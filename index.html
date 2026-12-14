@@ -144,17 +144,74 @@
     <section id="recorrido" class="section section-light">
       <div class="container">
         <div class="section-header reveal-on-scroll is-visible">
-          <span class="eyebrow">Experiencia continua</span>
-          <h2>Corre los 4.3 km a tu paso + Circuito funcional en campo</h2>
+          <span class="eyebrow">Ruta Oficial · 4.3 km</span>
+          <h2>Conoce el recorrido oficial por Teopisca</h2>
           <p>
             Tu punto de partida es el recorrido de <strong>4.3 km</strong> desde UNISA rumbo
             a la Unidad Deportiva Municipal y al cruzar la meta recibir tu medalla conmemorativa
-            (con Inscripción Oficial) e hidratación. Si tu energía está al tope y dominas tu
+            e hidratación. Si tu energía está al tope y dominas tu
             cuerpo, cierra la mañana en las estaciones funcionales.
           </p>
         </div>
 
-        <div class="cards-grid">
+        <!-- Foco de atención: Mapa visual oficial de la ruta -->
+        <article class="route-spotlight-card reveal-on-scroll is-visible">
+          <div class="route-spotlight-header">
+            <div>
+              <span class="card-tag tag-blue">Mapa Oficial · 4.3 km</span>
+              <h3>Trazado oficial: UNISA → Unidad deportiva</h3>
+            </div>
+            <button type="button" id="btn-ampliar-ruta" class="btn btn-secondary btn-map-zoom">
+              🔍 Ampliar mapa
+            </button>
+          </div>
+
+          <div class="route-spotlight-grid">
+            <figure class="route-map-figure" id="trigger-mapa-lightbox" role="button" tabindex="0" aria-label="Ampliar mapa de la ruta oficial de 4.3 km">
+              <img
+                src="assets/media/ruta_carrera.jpeg"
+                alt="Mapa oficial del recorrido de 4.3 km en Teopisca: inicio en Teopisca, trayecto por Ojo de Agua, Mercedes de María y El Porvenir hasta San Antonio"
+                class="route-map-img"
+              />
+              <figcaption class="route-map-caption">
+                Toca o haz clic en el mapa para verlo en pantalla completa
+              </figcaption>
+            </figure>
+
+            <div class="route-spotlight-info">
+              <h4>Puntos clave del recorrido</h4>
+              <ul class="route-waypoints">
+                <li>
+                  <span class="wp-dot wp-start" aria-hidden="true"></span>
+                  <div>
+                    <strong>Salida · UNISA (7:00 a.m.)</strong>
+                    <span>Arranque oficial en Teopisca.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="wp-dot wp-mid" aria-hidden="true"></span>
+                  <div>
+                    <strong>Trayecto recreativo · 4.3 km</strong>
+                    <span>Avance por Ojo de Agua, Mercedes de María y El Porvenir(PUNTO DE HIDRATACIÓN) a tu propio ritmo y sin cronómetro.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="wp-dot wp-end" aria-hidden="true"></span>
+                  <div>
+                    <strong>Meta · Bandera (Unidad deportiva)</strong>
+                    <span>Llegada a Unidad Deportiva Municipal: entrega de medalla conmemorativa (Inscripción Oficial), hidratación y acceso opcional al Circuito funcional.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <a href="#registro" class="btn btn-primary btn-full">
+                ¡Ya vi la ruta, quiero inscribirme!
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="cards-grid" style="margin-top: 1.75rem;">
           <article class="info-card reveal-on-scroll is-visible">
             <img
               src="assets/media/recorrido_4k.webp"
@@ -352,6 +409,18 @@
       ×
     </button>
   </aside>
+
+  <!-- Visor ampliado del mapa de la ruta -->
+  <div id="mapa-lightbox" class="map-lightbox" hidden role="dialog" aria-modal="true" aria-label="Mapa ampliado de la ruta oficial">
+    <button type="button" id="btn-cerrar-lightbox" class="map-lightbox-close" aria-label="Cerrar mapa ampliado">
+      ×
+    </button>
+    <img
+      src="assets/media/ruta_carrera.jpeg"
+      alt="Mapa oficial ampliado de la ruta de 4.3 km en Teopisca"
+      class="map-lightbox-img"
+    />
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">

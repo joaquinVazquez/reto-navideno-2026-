@@ -244,6 +244,46 @@ function configurarRecordatorioNavideno() {
   observer.observe(seccionRegistro);
 }
 
+function configurarVisorMapaRuta() {
+  const lightbox = document.getElementById("mapa-lightbox");
+  const triggerFigura = document.getElementById("trigger-mapa-lightbox");
+  const btnAmpliar = document.getElementById("btn-ampliar-ruta");
+  const btnCerrar = document.getElementById("btn-cerrar-lightbox");
+
+  if (!lightbox) return;
+
+  const abrir = () => {
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const cerrar = () => {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  if (triggerFigura) {
+    triggerFigura.addEventListener("click", abrir);
+    triggerFigura.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrir();
+      }
+    });
+  }
+
+  if (btnAmpliar) btnAmpliar.addEventListener("click", abrir);
+  if (btnCerrar) btnCerrar.addEventListener("click", cerrar);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) cerrar();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) cerrar();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   iniciarAnimacionesScroll();
   iniciarNieveNavidena();
@@ -252,4 +292,5 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarSelectoresModalidad();
   configurarFormulario();
   configurarRecordatorioNavideno();
+  configurarVisorMapaRuta();
 });
